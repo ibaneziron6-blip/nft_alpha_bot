@@ -1,0 +1,19 @@
+[Unit]
+Description=NFT Alpha Bot v2 (RapidAPI) - X to Telegram Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# ⚠️ Ganti 'ubuntu' dengan username VPS Anda jika berbeda
+User=ubuntu
+WorkingDirectory=/home/ubuntu/nft_alpha_bot
+Environment=PATH=/home/ubuntu/nft_alpha_bot/venv/bin:/usr/bin:/bin
+ExecStart=/home/ubuntu/nft_alpha_bot/venv/bin/python3 -u bot.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/ubuntu/nft_alpha_bot/bot.log
+StandardError=append:/home/ubuntu/nft_alpha_bot/bot.log
+
+[Install]
+WantedBy=multi-user.target
